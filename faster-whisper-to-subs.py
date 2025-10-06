@@ -42,11 +42,12 @@ def main():
     parser.add_argument("--output_format", choices=["srt"], help="Output format (if not given, prints to console)")
     parser.add_argument("--device", default="auto", help="Device to use (default: auto)")
     parser.add_argument("--compute_type", default="default", help="Compute type (default: auto-select)")
+    parser.add_argument("--task", choices=["transcribe", "translate"], default="transcribe", help="Task type (default: transcribe)")
     args = parser.parse_args()
 
     print(f"Loading model {args.model} on {args.device} (compute_type={args.compute_type})...")
     model = WhisperModel(args.model, device=args.device, compute_type=args.compute_type)
-    segments, info = model.transcribe(args.audio_file)
+    segments, info = model.transcribe(args.audio_file, task=args.task)
 
     if args.output_format:
         output_file = os.path.splitext(args.audio_file)[0] + f".{args.output_format}"
